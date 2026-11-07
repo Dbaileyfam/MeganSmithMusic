@@ -161,6 +161,15 @@ export const shows: Show[] = [
     address: "4640 S Holladay Village Plaza, Holladay, UT 84117",
   },
   {
+    date: "2026-11-19",
+    dateLabel: "Nov 19",
+    event: "Showcase",
+    venue: "Piper Down Pub",
+    location: "Salt Lake City",
+    time: "10pm",
+    address: "1492 S State St, Salt Lake City, UT 84115",
+  },
+  {
     date: "2026-12-11",
     dateLabel: "Dec 11",
     event: "Pink Floyd Tribute",
@@ -287,15 +296,20 @@ export const mediaPhotos: MediaPhoto[] = [
 
 export const mediaVideos: MediaVideo[] = [
   {
-    youtubeId: "RVNIpwAiix8",
-    title: "Respect — Aretha Franklin",
-    alt: "Megan Smith singing Respect",
-    portrait: true,
+    youtubeId: "ExyjIKfm9Zo",
+    title: "The Game — Live at The Pearl",
+    alt: "Megan Smith performing The Game live at The Pearl on Main",
   },
   {
     youtubeId: "1_JBUQVti-8",
     title: "So Easy (To Fall in Love) — Olivia Dean",
     alt: "Megan Smith singing So Easy (To Fall in Love)",
+    portrait: true,
+  },
+  {
+    youtubeId: "A_oh5W6ssac",
+    title: "Still I Rise — Live at The Pearl",
+    alt: "Megan Smith performing Still I Rise live at The Pearl on Main",
     portrait: true,
   },
   {
@@ -305,9 +319,9 @@ export const mediaVideos: MediaVideo[] = [
     portrait: true,
   },
   {
-    youtubeId: "2FW61SKHV2k",
-    title: "The Game",
-    alt: "Megan Smith performing The Game, an original soul and groove song",
+    youtubeId: "RVNIpwAiix8",
+    title: "Respect — Aretha Franklin",
+    alt: "Megan Smith singing Respect",
     portrait: true,
   },
 ];
