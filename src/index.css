@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
-/* Dark gold glitter — near-black night and warm sparkle */
+/* Wine, teal, and antique gold — a printed program, not a glitter night */
 @theme {
-  --font-sans: "Nunito", "Segoe UI", sans-serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Bodoni Moda", "Times New Roman", serif;
   --font-script: "Great Vibes", cursive;
 
-  --color-ms-bg: #050403;
-  --color-ms-surface: #100e0a;
-  --color-ms-elevated: #1a1610;
-  --color-ms-border: #4a3d28;
-  --color-ms-cream: #f4ead8;
-  --color-ms-cream-muted: rgba(228, 214, 188, 0.78);
-  --color-ms-pink: #d4ae62;
-  --color-ms-pink-hot: #8a642e;
-  --color-ms-blush: #e8c98a;
-  --color-ms-gold: #f6e7c1;
-  --color-ms-lilac: #b8893e;
-  --color-ms-muted: rgba(196, 176, 140, 0.62);
-  --color-ms-ink: #f6efe2;
+  --color-ms-bg: #32141c;
+  --color-ms-surface: #3d1a24;
+  --color-ms-elevated: #45202b;
+  --color-ms-border: #6d5340;
+  --color-ms-cream: #f6f0e4;
+  --color-ms-cream-muted: rgba(246, 240, 228, 0.76);
+  --color-ms-pink: #c4a46a;
+  --color-ms-pink-hot: #8d6230;
+  --color-ms-blush: #e4c98a;
+  --color-ms-gold: #e8d7b0;
+  --color-ms-lilac: #1c4540;
+  --color-ms-muted: rgba(246, 240, 228, 0.55);
+  --color-ms-ink: #2c1218;
+  --color-ms-teal: #123530;
+  --color-ms-paper: #f3e8d6;
 }
 
 @layer base {
@@ -39,8 +41,8 @@
   }
 
   ::selection {
-    background: rgba(184, 137, 62, 0.55);
-    color: #fff8e4;
+    background: rgba(196, 164, 106, 0.45);
+    color: #2c1218;
   }
 
   :focus-visible {
@@ -53,8 +55,8 @@
   .ms-display {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 0.95;
+    letter-spacing: 0.045em;
+    line-height: 0.88;
   }
 
   .ms-script {
@@ -65,8 +67,8 @@
 
   .ms-section-heading {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: 0.01em;
+    font-weight: 500;
+    letter-spacing: 0.03em;
     line-height: 1.05;
     @apply text-3xl text-ms-cream md:text-4xl;
   }
@@ -74,252 +76,43 @@
   .ms-card {
     position: relative;
     overflow: hidden;
-    @apply rounded-3xl border border-ms-border bg-ms-elevated shadow-xl;
-    box-shadow:
-      0 1px 0 rgba(246, 231, 193, 0.06) inset,
-      0 18px 40px rgba(0, 0, 0, 0.55);
-  }
-
-  .ms-card::after {
-    content: "";
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 36%,
-      rgba(232, 201, 138, 0.08) 50%,
-      transparent 64%
-    );
+    @apply rounded-md border border-ms-gold/25 bg-ms-elevated;
   }
 
   .ms-btn-primary,
   .ms-btn-ghost {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition;
   }
 
   .ms-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#f6e7c1] px-6 py-3 text-sm font-bold transition;
-    color: #2a160c;
-    background-image: linear-gradient(
-      110deg,
-      #8a642e 0%,
-      #d4ae62 24%,
-      #fff6d4 42%,
-      #e8c98a 54%,
-      #b8893e 76%,
-      #8a642e 100%
-    );
-    background-size: 220% 100%;
-    box-shadow:
-      0 0 18px rgba(212, 175, 90, 0.32),
-      0 8px 22px rgba(0, 0, 0, 0.4);
-    animation: ms-gold-shimmer 2.6s linear infinite;
+    color: var(--color-ms-cream);
+    background: transparent;
+    border: 1px solid #c9a56a;
   }
 
   .ms-btn-primary:hover {
-    filter: brightness(1.08);
+    color: var(--color-ms-ink);
+    background: #e4c98a;
+    border-color: #e4c98a;
   }
 
   .ms-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition;
-    color: #f3e2b6;
+    color: var(--color-ms-cream);
+    background: transparent;
     border: 1px solid transparent;
-    background:
-      linear-gradient(#0c0a08, #0c0a08) padding-box,
-      linear-gradient(110deg, #8a642e, #fff6d4, #d4ae62, #8a642e) border-box;
-    background-size: auto, 220% 100%;
-    animation: ms-gold-shimmer 3.2s linear infinite;
   }
 
   .ms-btn-ghost:hover {
-    color: #fff8e4;
-    background:
-      linear-gradient(#16130e, #16130e) padding-box,
-      linear-gradient(110deg, #8a642e, #fff6d4, #d4ae62, #8a642e) border-box;
-    background-size: auto, 220% 100%;
+    color: var(--color-ms-gold);
   }
 
   .ms-ornament {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-ms-blush) 18%,
-      var(--color-ms-gold) 50%,
-      var(--color-ms-lilac) 82%,
-      transparent
-    );
-    opacity: 0.45;
+    background: #c9a56a;
+    opacity: 0.85;
   }
 
   .ms-page-shell {
     @apply px-4 py-14 md:py-20;
-  }
-
-  .ms-sky {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 55% 42% at 18% 0%, rgba(138, 100, 46, 0.38), transparent 68%),
-      radial-gradient(ellipse 42% 36% at 88% 12%, rgba(90, 62, 24, 0.42), transparent 70%),
-      radial-gradient(ellipse 50% 40% at 60% 100%, rgba(120, 84, 32, 0.24), transparent 72%),
-      #050403;
-  }
-
-  .ms-sky-orb {
-    position: absolute;
-    border-radius: 999px;
-    filter: blur(70px);
-    opacity: 0.7;
-  }
-
-  .ms-sky-orb--a {
-    width: 22rem;
-    height: 22rem;
-    left: -8rem;
-    top: 6rem;
-    background: rgba(184, 140, 58, 0.26);
-  }
-
-  .ms-sky-orb--b {
-    width: 18rem;
-    height: 18rem;
-    right: -5rem;
-    top: 16rem;
-    background: rgba(120, 84, 32, 0.32);
-  }
-
-  .ms-sky-orb--c {
-    width: 20rem;
-    height: 14rem;
-    left: 34%;
-    bottom: -5rem;
-    background: rgba(160, 112, 40, 0.18);
-  }
-
-  .ms-spark {
-    position: absolute;
-    border-radius: 999px;
-    background: #f6e7c1;
-    box-shadow:
-      0 0 4px 1px rgba(212, 175, 90, 0.5),
-      0 0 10px 1px rgba(80, 52, 16, 0.35);
-    animation: ms-twinkle ease-in-out infinite;
-  }
-
-  .ms-spark--star {
-    background: transparent;
-    box-shadow: none;
-    width: auto !important;
-    height: auto !important;
-    color: #f3e2b6;
-    text-shadow:
-      0 0 6px rgba(212, 175, 90, 0.7),
-      0 0 12px rgba(40, 24, 8, 0.8);
-    animation-name: ms-twinkle-star;
-  }
-
-  .ms-spark--star::before {
-    content: "✦";
-    font-size: 0.85rem;
-    line-height: 1;
-  }
-
-  .ms-sky-vignette {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 85% 75% at 50% 38%, transparent 18%, rgba(0, 0, 0, 0.72) 100%),
-      linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 16%, transparent 78%, rgba(0, 0, 0, 0.7) 100%);
-  }
-}
-
-@keyframes ms-twinkle {
-  0%,
-  100% {
-    opacity: 0.12;
-    transform: scale(0.7);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes ms-twinkle-star {
-  0%,
-  100% {
-    opacity: 0.18;
-    transform: scale(0.85) rotate(0deg);
-  }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.05) rotate(8deg);
-  }
-}
-
-.ms-glitter {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.ms-glitter-sheet {
-  position: absolute;
-  top: -18%;
-  left: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 100vw);
-  width: max-content;
-  opacity: 0.72;
-  animation: ms-glitter-loop 34s linear infinite;
-  will-change: transform;
-}
-
-.ms-glitter-sheet img {
-  width: 100vw;
-  max-width: none;
-  height: auto;
-  display: block;
-}
-
-@keyframes ms-glitter-loop {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, -33.333333%, 0);
-  }
-}
-
-@keyframes ms-gold-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ms-spark,
-  .ms-spark--star,
-  .ms-glitter-sheet {
-    animation: none;
-    opacity: 0.4;
-  }
-
-  .ms-btn-primary,
-  .ms-btn-ghost {
-    animation: none;
-    background-position: 40% 50%;
   }
 }

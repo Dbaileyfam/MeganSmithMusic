@@ -1,4 +1,5 @@
 import portrait from "@/assets/megan-smith.jpg";
+import hero from "@/assets/megan-hero.jpg";
 import liveOnStage from "@/assets/live-on-stage.jpg";
 import liveAtTheMic from "@/assets/live-at-the-mic.jpg";
 import liveInMotion from "@/assets/live-in-motion.jpg";
@@ -242,6 +243,11 @@ export const streamingLinks = [
 ] as const;
 
 export const mediaPhotos: MediaPhoto[] = [
+  {
+    src: hero,
+    alt: "Megan Smith in a teal dress, holding a vintage microphone",
+    title: "Vintage mic",
+  },
   {
     src: portrait,
     alt: "Portrait of Megan Smith",

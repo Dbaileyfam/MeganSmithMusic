@@ -1,4 +1,4 @@
-import portrait from "@/assets/megan-smith.jpg";
+import hero from "@/assets/megan-hero.jpg";
 import { bio, epkNav, mediaPhotos, mediaVideos, quickFacts, site, streamingLinks } from "@/content/site";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { usePageTitle } from "@/lib/usePageTitle";
@@ -17,13 +17,13 @@ export function EPKPage() {
           <p className="text-xs font-bold uppercase tracking-[0.35em] text-ms-blush">
             Electronic Press Kit
           </p>
-          <figure className="mx-auto mt-6 w-28 overflow-hidden rounded-2xl border border-ms-border shadow-[0_12px_28px_rgba(0,0,0,0.45)] sm:w-32">
+          <figure className="mx-auto mt-6 w-full max-w-md overflow-hidden border border-[#c9a56a]/45">
             <img
-              src={portrait}
-              alt="Megan Smith"
-              width={767}
-              height={1024}
-              className="aspect-[3/4] w-full object-cover"
+              src={hero}
+              alt="Megan Smith in a teal dress, holding a vintage microphone"
+              width={1024}
+              height={682}
+              className="aspect-[3/2] w-full object-cover object-[center_30%]"
             />
           </figure>
           <h1 className="ms-display mt-4 text-5xl text-ms-cream sm:text-7xl">{site.artist}</h1>

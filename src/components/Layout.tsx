@@ -1,7 +1,6 @@
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Footer } from "./Footer";
-import { GlitterField } from "./GlitterField";
 import { Header } from "./Header";
 
 export function Layout() {
@@ -9,7 +8,6 @@ export function Layout() {
 
   return (
     <>
-      <GlitterField />
       <div className="relative z-10 flex min-h-screen flex-col">
         <Header />
         <AnimatePresence mode="wait">

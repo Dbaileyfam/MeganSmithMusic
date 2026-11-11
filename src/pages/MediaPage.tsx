@@ -148,7 +148,7 @@ export function MediaPage() {
             <X className="h-5 w-5" />
             <span className="sr-only">Close</span>
           </button>
-          <img src={active.src} alt={active.alt} className="max-h-[85vh] max-w-full rounded-2xl object-contain" />
+          <img src={active.src} alt={active.alt} className="max-h-[85vh] max-w-full object-contain" />
         </div>
       ) : null}
     </>

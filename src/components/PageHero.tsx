@@ -18,7 +18,7 @@ export function PageHero({ eyebrow, title, description, children }: PageHeroProp
         ) : null}
         <h1 className="ms-display mt-3 text-5xl text-ms-cream sm:text-7xl">{title}</h1>
         {description ? (
-          <p className="ms-script mx-auto mt-4 max-w-2xl text-3xl text-ms-blush sm:text-4xl">
+          <p className="mx-auto mt-4 max-w-2xl font-display text-2xl italic text-ms-cream/90 sm:text-3xl">
             {description}
           </p>
         ) : null}

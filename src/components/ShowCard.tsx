@@ -17,7 +17,7 @@ export function ShowCard({ show, heading = "h3", past = false, maps = true }: Sh
     <li className={`ms-card flex flex-col gap-5 p-5 sm:flex-row sm:items-start ${past ? "opacity-80" : ""}`}>
       <time
         dateTime={show.date}
-        className="relative z-10 flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-ms-pink/15 text-ms-gold"
+        className="relative z-10 flex h-20 w-20 shrink-0 flex-col items-center justify-center border border-[#c9a56a]/50 text-ms-gold"
       >
         <span className="text-xs font-bold uppercase">{month}</span>
         <span className="ms-display text-2xl leading-none">{day?.replace(",", "")}</span>
@@ -57,11 +57,11 @@ export function ShowCard({ show, heading = "h3", past = false, maps = true }: Sh
         <img
           src={show.poster}
           alt={`${title} flyer`}
-          className="relative z-10 w-full max-w-56 rounded-2xl border border-ms-border sm:w-56 sm:shrink-0"
+          className="relative z-10 w-full max-w-56 border border-[#c9a56a]/35 sm:w-56 sm:shrink-0"
         />
       ) : null}
       {maps && show.address && !show.poster ? (
-        <div className="relative z-10 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-ms-border sm:w-80 sm:shrink-0">
+        <div className="relative z-10 aspect-[16/10] w-full overflow-hidden border border-[#c9a56a]/35 sm:w-80 sm:shrink-0">
           <iframe
             title={`Map to ${show.venue}`}
             src={showMapEmbedSrc(show)}

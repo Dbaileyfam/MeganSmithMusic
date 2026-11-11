@@ -16,7 +16,7 @@ type SocialLinksProps = {
 
 const iconSize = {
   sm: "h-5 w-5",
-  md: "h-7 w-7",
+  md: "h-6 w-6",
 };
 
 export function SocialLinks({ className = "", size = "md" }: SocialLinksProps) {
@@ -37,9 +37,9 @@ export function SocialLinks({ className = "", size = "md" }: SocialLinksProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${site.artist} on ${label}`}
-              className="inline-flex text-[#e8c98a] transition hover:scale-105 hover:text-[#fff6d4]"
+              className="inline-flex text-ms-gold transition hover:text-ms-cream"
             >
-              <Icon className={iconSize[size]} strokeWidth={1.75} aria-hidden />
+              <Icon className={iconSize[size]} strokeWidth={1.5} aria-hidden />
             </a>
           </li>
         );
