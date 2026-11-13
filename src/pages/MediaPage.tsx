@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Camera, X } from "lucide-react";
 import { mediaPhotos, mediaVideos, spotifyEmbed, streamingLinks } from "@/content/site";
@@ -7,9 +7,21 @@ import { usePageTitle } from "@/lib/usePageTitle";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 
+const previewCount = 3;
+
 export function MediaPage() {
   usePageTitle("Media");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [showMoreVideos, setShowMoreVideos] = useState(false);
+  const [showMorePhotos, setShowMorePhotos] = useState(false);
+  const previewVideos = mediaVideos.slice(0, previewCount);
+  const moreVideos = mediaVideos.slice(previewCount);
+  const previewPhotos = mediaPhotos.slice(0, previewCount);
+  const morePhotos = mediaPhotos.slice(previewCount);
+  const visiblePhotos = useMemo(
+    () => (showMorePhotos ? mediaPhotos : mediaPhotos.slice(0, previewCount)),
+    [showMorePhotos],
+  );
   const active = activeIndex !== null ? mediaPhotos[activeIndex] : null;
 
   useEffect(() => {
@@ -18,12 +30,20 @@ export function MediaPage() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveIndex(null);
       if (event.key === "ArrowRight") {
-        setActiveIndex((index) => (index === null ? index : (index + 1) % mediaPhotos.length));
+        setActiveIndex((index) => {
+          if (index === null) return index;
+          const next = visiblePhotos.findIndex((photo) => photo.src === mediaPhotos[index]?.src);
+          const photo = visiblePhotos[(next + 1) % visiblePhotos.length];
+          return mediaPhotos.findIndex((item) => item.src === photo.src);
+        });
       }
       if (event.key === "ArrowLeft") {
-        setActiveIndex((index) =>
-          index === null ? index : (index - 1 + mediaPhotos.length) % mediaPhotos.length,
-        );
+        setActiveIndex((index) => {
+          if (index === null) return index;
+          const current = visiblePhotos.findIndex((photo) => photo.src === mediaPhotos[index]?.src);
+          const photo = visiblePhotos[(current - 1 + visiblePhotos.length) % visiblePhotos.length];
+          return mediaPhotos.findIndex((item) => item.src === photo.src);
+        });
       }
     };
 
@@ -33,7 +53,7 @@ export function MediaPage() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeIndex]);
+  }, [activeIndex, visiblePhotos]);
 
   return (
     <>
@@ -78,18 +98,44 @@ export function MediaPage() {
               </ul>
             ) : null}
             {mediaVideos.length > 0 ? (
-              <ul className="mt-8 grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {mediaVideos.map((video, index) => (
-                  <motion.li
-                    key={video.youtubeId}
-                    className={video.portrait ? "mx-auto w-full max-w-sm" : "sm:col-span-2 lg:col-span-3"}
-                    {...fadeUp}
-                    transition={{ ...fadeUp.transition, delay: index * 0.06 }}
-                  >
-                    <YouTubeEmbed video={video} />
-                  </motion.li>
-                ))}
-              </ul>
+              <>
+                <ul className="mt-8 grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {previewVideos.map((video, index) => (
+                    <motion.li
+                      key={video.youtubeId}
+                      className={video.portrait ? "mx-auto w-full max-w-sm" : "sm:col-span-2 lg:col-span-3"}
+                      {...fadeUp}
+                      transition={{ ...fadeUp.transition, delay: index * 0.06 }}
+                    >
+                      <YouTubeEmbed video={video} />
+                    </motion.li>
+                  ))}
+                </ul>
+                {moreVideos.length > 0 ? (
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      className="ms-btn-ghost"
+                      aria-expanded={showMoreVideos}
+                      onClick={() => setShowMoreVideos((open) => !open)}
+                    >
+                      {showMoreVideos ? "Hide extra videos" : `More videos (${moreVideos.length})`}
+                    </button>
+                    {showMoreVideos ? (
+                      <ul className="mt-8 grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                        {moreVideos.map((video) => (
+                          <li
+                            key={video.youtubeId}
+                            className={video.portrait ? "mx-auto w-full max-w-sm" : "sm:col-span-2 lg:col-span-3"}
+                          >
+                            <YouTubeEmbed video={video} />
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                ) : null}
+              </>
             ) : (
               <motion.div className="ms-card mt-8 aspect-video max-w-3xl" {...fadeUp}>
                 <div className="relative z-10 flex h-full min-h-56 flex-col items-center justify-center px-6 text-center">
@@ -103,20 +149,50 @@ export function MediaPage() {
           <div>
             <h2 className="ms-section-heading">Photos</h2>
             {mediaPhotos.length > 0 ? (
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {mediaPhotos.map((photo, index) => (
-                  <li key={photo.src}>
+              <>
+                <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {previewPhotos.map((photo) => (
+                    <li key={photo.src}>
+                      <button
+                        type="button"
+                        className="ms-card block w-full overflow-hidden text-left"
+                        aria-label={photo.alt}
+                        onClick={() => setActiveIndex(mediaPhotos.findIndex((item) => item.src === photo.src))}
+                      >
+                        <img src={photo.src} alt={photo.alt} className="relative z-10 aspect-[4/5] w-full object-cover object-top" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {morePhotos.length > 0 ? (
+                  <div className="mt-6">
                     <button
                       type="button"
-                      className="ms-card block w-full overflow-hidden text-left"
-                      aria-label={photo.alt}
-                      onClick={() => setActiveIndex(index)}
+                      className="ms-btn-ghost"
+                      aria-expanded={showMorePhotos}
+                      onClick={() => setShowMorePhotos((open) => !open)}
                     >
-                      <img src={photo.src} alt={photo.alt} className="relative z-10 aspect-[4/5] w-full object-cover object-top" />
+                      {showMorePhotos ? "Hide extra photos" : `More photos (${morePhotos.length})`}
                     </button>
-                  </li>
-                ))}
-              </ul>
+                    {showMorePhotos ? (
+                      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {morePhotos.map((photo) => (
+                          <li key={photo.src}>
+                            <button
+                              type="button"
+                              className="ms-card block w-full overflow-hidden text-left"
+                              aria-label={photo.alt}
+                              onClick={() => setActiveIndex(mediaPhotos.findIndex((item) => item.src === photo.src))}
+                            >
+                              <img src={photo.src} alt={photo.alt} className="relative z-10 aspect-[4/5] w-full object-cover object-top" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                ) : null}
+              </>
             ) : (
               <ul className="mt-8 grid gap-4 sm:grid-cols-3">
                 {["Portrait", "On stage", "In the room"].map((label) => (
