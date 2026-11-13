@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navLinks, site } from "@/content/site";
+import { navLinks } from "@/content/site";
 import { routes } from "@/lib/routes";
 import { SocialLinks } from "./SocialLinks";
 
@@ -20,15 +20,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#c9a56a]/45 bg-ms-bg">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:py-4">
-        <Link
-          to={routes.home}
-          className="ms-script min-w-0 truncate text-[2rem] leading-none text-ms-cream transition hover:text-ms-gold sm:text-4xl"
-          onClick={() => setOpen(false)}
-        >
-          {site.artist}
-        </Link>
-
+      <div className="mx-auto flex max-w-6xl items-center justify-end gap-4 px-4 py-3 md:py-4">
         <div className="hidden items-center gap-4 md:flex">
           <nav className="flex items-center gap-1" aria-label="Main">
             {navLinks.map((link) => (
