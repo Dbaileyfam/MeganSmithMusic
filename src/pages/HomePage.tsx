@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import hero from "@/assets/megan-hero.jpg";
-import { bio, identity, partitionShows, quickFacts, site, spotifyEmbed, streamingLinks } from "@/content/site";
+import { bio, identity, partitionShows, quickFacts, spotifyEmbed, streamingLinks } from "@/content/site";
 import { routes } from "@/lib/routes";
 import { fadeUp } from "@/lib/motion";
 import { usePageTitle } from "@/lib/usePageTitle";
@@ -34,16 +34,8 @@ export function HomePage() {
           />
         </div>
         <div className="flex flex-col justify-center px-6 py-12 md:px-10 md:py-14 lg:px-16">
-          <motion.p
-            className="ms-script text-4xl text-ms-gold"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {site.artist}
-          </motion.p>
           <motion.h1
-            className="ms-display mt-3 text-5xl uppercase text-ms-cream sm:text-6xl lg:text-7xl"
+            className="ms-display text-5xl uppercase text-ms-cream sm:text-6xl lg:text-7xl"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
