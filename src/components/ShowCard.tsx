@@ -24,7 +24,9 @@ export function ShowCard({ show, heading = "h3", past = false, maps = true }: Sh
       </time>
       <div className="relative z-10 min-w-0 flex-1">
         <Heading className="text-lg font-semibold text-ms-cream">{title}</Heading>
+        {show.lineup ? <p className="text-sm text-ms-cream">{show.lineup}</p> : null}
         <p className="text-sm text-ms-cream-muted">{place}</p>
+        {show.sound ? <p className="mt-1 text-sm text-ms-cream-muted">{show.sound}</p> : null}
         {show.address ? (
           <p className="mt-2 text-sm text-ms-cream">{show.address}</p>
         ) : null}

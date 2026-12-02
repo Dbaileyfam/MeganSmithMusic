@@ -10,6 +10,7 @@ import liveHighNote from "@/assets/live-high-note.jpg";
 import liveInThePocket from "@/assets/live-in-the-pocket.jpg";
 import liveReach from "@/assets/live-reach.jpg";
 import miniFestPoster from "@/assets/salt-lake-city-minifest.jpg";
+import hopkinsPoster from "@/assets/hopkins-brewing-anniversary.png";
 import { routes } from "@/lib/routes";
 
 /**
@@ -89,6 +90,8 @@ export type Show = {
   location: string;
   time?: string;
   event?: string;
+  lineup?: string;
+  sound?: string;
   address?: string;
   ticketUrl?: string;
   poster?: string;
@@ -178,6 +181,18 @@ export const shows: Show[] = [
     location: "Midvale",
     time: "7pm",
     address: "7711 S Main St, Midvale, UT 84047",
+  },
+  {
+    date: "2026-12-19",
+    dateLabel: "Dec 19",
+    event: "8th Anniversary Celebration",
+    venue: "Hopkins Brewing Co.",
+    lineup: "Megan Smith & The Fresh Press",
+    location: "Sugar House, Salt Lake City",
+    time: "8–11pm",
+    sound: "Soul, blues, funk, and R&B",
+    address: "1048 E 2100 S, Salt Lake City, UT 84106",
+    poster: hopkinsPoster,
   },
 ];
 
